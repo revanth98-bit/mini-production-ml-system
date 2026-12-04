@@ -1,0 +1,23 @@
+name: Test ML pipeline
+on:
+  push:
+    branches: [develop]
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pinned requirements
+        run: pip install -r requirements.txt
+      - name: Fit model and generate artifacts
+        run: python -m src.train
+      - name: Evaluate model
+        run: python -m src.evaluate
+      - name: API tests
+        run: pytest -q
+      - name: Local API latency benchmark
+        run: python -m serving.benchmark
