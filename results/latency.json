@@ -1,0 +1,1 @@
+{"requests_measured":200,"warmup_requests":20,"p50_ms":2.6671225000001186,"p95_ms":3.0517347000071013,"p99_ms":3.7605422400035526,"throughput_requests_per_second":369.8850681464943,"method":"FastAPI TestClient in-process, sequential, no network"}
